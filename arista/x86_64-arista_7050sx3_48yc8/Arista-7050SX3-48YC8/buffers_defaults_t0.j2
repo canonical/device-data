@@ -2,12 +2,11 @@
 
 {%- macro generate_port_lists(PORT_ALL) %}
     {# Generate list of ports #}
-    {%- for port_idx in range(0,28) %}
-        {%- if PORT_ALL.append("Ethernet%d" % (port_idx * 4)) %}{%- endif %}
-        {%- if PORT_ALL.append("Ethernet%d" % (port_idx * 4 + 2)) %}{%- endif %}
+    {%- for port_idx in range(0,48) %}
+        {%- if PORT_ALL.append("Ethernet%d" % port_idx) %}{%- endif %}
     {%- endfor %}
-    {%- for port_idx in range(28,32) %}
-        {%- if PORT_ALL.append("Ethernet%d" % (port_idx * 4)) %}{%- endif %}
+    {%- for port_idx in range(0,8) %}
+        {%- if PORT_ALL.append("Ethernet%d" % (48 + port_idx * 4)) %}{%- endif %}
     {%- endfor %}
 {%- endmacro %}
 
