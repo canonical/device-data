@@ -1,0 +1,6 @@
+device-data (2.1.0) resolute; urgency=medium
+
+  * Package the SONiC 202605 device tree for Ubuntu NOS and SONiC.
+  * Generate virtual switch mappings and share them with arm64 QEMU.
+
+ -- Sheldon Qi <sheldon.qi@canonical.com>  Tue, 29 Dec 2026 09:45:00 +0000
