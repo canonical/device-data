@@ -1,0 +1,9 @@
+tar-ignore = .git
+tar-ignore = .bzr
+tar-ignore = .hg
+tar-ignore = .svn
+tar-ignore = .env
+tar-ignore = __pycache__
+tar-ignore = *.pyc
+tar-ignore = .*.sw?
+tar-ignore = *~

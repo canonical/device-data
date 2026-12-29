@@ -1,0 +1,19 @@
+Source: device-data
+Section: misc
+Priority: optional
+Maintainer: Sheldon Qi <sheldon.qi@canonical.com>
+Build-Depends: debhelper-compat (= 13), python3
+Standards-Version: 4.7.2
+Rules-Requires-Root: no
+Homepage: https://sonic-net.github.io/SONiC/
+Vcs-Git: https://github.com/canonical/device-data.git -b 202605_resolute
+Vcs-Browser: https://github.com/canonical/device-data/tree/202605_resolute
+
+Package: device-data
+Architecture: all
+Depends: ${misc:Depends}
+Conflicts: sonic-device-data
+Replaces: sonic-device-data
+Description: platform and hardware SKU data for Ubuntu NOS and SONiC
+ Provides switch platform definitions, port maps, device profiles and
+ virtual switch configurations under /usr/share/sonic/device.

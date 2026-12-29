@@ -1,10 +1,8 @@
 #!/usr/bin/env python3
 """Generate VS HwSKU data from platform device directories.
 
-Replaces the bash loop in sonic-device-data/src/Makefile that takes ~9 minutes
-by processing all HwSKUs in parallel with native Python file I/O.
+Adapted from sonic-buildimage to read the staged, flattened platform tree.
 """
-import os
 import shutil
 import sys
 from pathlib import Path
@@ -12,7 +10,7 @@ from pathlib import Path
 def process_hwsku(hwsku_dir, src_dir, device_base, vs_platform="x86_64-kvm_x86_64-r0"):
     """Process a single HwSKU directory for VS mapping."""
     hwsku_name = hwsku_dir.name
-    vs_hwsku = Path(src_dir, "device", vs_platform, hwsku_name)
+    vs_hwsku = device_base / vs_platform / hwsku_name
     parent = hwsku_dir.parent
 
     # Check if VS hwsku already exists (from device copy)
@@ -174,31 +172,19 @@ def generate_lanemap(target_dir, port_config_path, has_chassis, reserve_midplane
             f.write("\n".join(coremap_lines) + "\n")
             if has_chassis:
                 f.write("Cpu0:0,0\n")
+
+
 def main():
-    script_dir = Path(__file__).resolve().parent
-    device_base = sys.argv[1] if len(sys.argv) > 1 else str(script_dir / ".." / ".." / ".." / "device")
-    src_dir = str(script_dir)
-
-    # Find all HwSKU directories
-    hwsku_dirs = []
-    for platform_dir in Path(device_base).iterdir():
-        if not platform_dir.is_dir():
+    src_dir = Path(__file__).resolve().parent
+    device_base = Path(sys.argv[1])
+    for hwsku_dir in sorted(device_base.glob("*/*")):
+        if not hwsku_dir.is_dir():
             continue
-        for vendor_dir in platform_dir.iterdir():
-            if not vendor_dir.is_dir():
-                continue
-            for hwsku_dir in vendor_dir.iterdir():
-                if not hwsku_dir.is_dir():
-                    continue
-                # Match bash's grep -vE "(plugins|led-code|sonic_platform)"
-                name = hwsku_dir.name
-                if "plugins" in name or "led-code" in name or "sonic_platform" in name:
-                    continue
-                hwsku_dirs.append(hwsku_dir)
-
-    print(f"Processing {len(hwsku_dirs)} HwSKUs...", file=sys.stderr)
-    for hwsku_dir in hwsku_dirs:
+        name = hwsku_dir.name
+        if "plugins" in name or "led-code" in name or "sonic_platform" in name:
+            continue
         process_hwsku(hwsku_dir, src_dir, device_base)
-    print(f"Done.", file=sys.stderr)
+
+
 if __name__ == "__main__":
     main()

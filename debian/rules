@@ -1,0 +1,12 @@
+#!/usr/bin/make -f
+
+%:
+	dh $@
+
+override_dh_auto_test:
+ifeq (,$(filter nocheck,$(DEB_BUILD_OPTIONS)))
+	python3 -I debian/test_stage.py
+endif
+
+override_dh_auto_install:
+	python3 -I debian/stage.py . debian/device-data/usr/share/sonic/device

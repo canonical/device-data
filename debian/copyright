@@ -1,0 +1,32 @@
+The device tree and the VS generator and templates in debian/vs come from
+https://github.com/sonic-net/sonic-buildimage (device/ and
+src/sonic-device-data/src/). The arm64 QEMU alias comes from
+https://github.com/canonical/sonic-buildimage (202605_resolute).
+
+Upstream project license:
+
+Copyright (C) 2023  Microsoft
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+
+The Debian packaging and adaptations are Copyright (C) 2026 Canonical Ltd.
+and licensed under the Apache License, Version 2.0.
+
+Vendor files retain their own notices and terms. These include Celestica
+thermal scripts (GPL-2), Delta fancontrol units (GPL-2+), Juniper plugins
+(GPL-3+) and the Nokia network link file (LGPL-2.1+). Some Broadcom files
+carry proprietary notices. The project license does not supersede these
+notices or grant additional rights to vendor binaries.
+
+On Debian systems the full license texts are in /usr/share/common-licenses/
+(Apache-2.0, GPL-2, GPL-3 and LGPL-2.1).
